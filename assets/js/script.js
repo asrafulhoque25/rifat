@@ -230,35 +230,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ── 12. SPLIDE SLIDER ──
-    const testimonialSlider = document.getElementById('testimonial-slider');
-    if (testimonialSlider && typeof Splide !== 'undefined') {
-        const splide = new Splide('#testimonial-slider', {
-            type: 'loop',
-            drag: 'free',
-            focus: 'center',
-            perPage: 3,
-            gap: '24px',
-            arrows: false,
-            pagination: false,
-            autoScroll: {
-                speed: 1,
-                pauseOnHover: true,
-                pauseOnFocus: true,
-            },
-            breakpoints: {
-                1280: { perPage: 3, gap: '24px' },
-                1024: { perPage: 2.5, gap: '16px' },
-                768:  { perPage: 1.8, gap: '16px' },
-                480:  { perPage: 1.2, gap: '12px' },
-            }
-        });
-
-        if (window.splide && window.splide.Extensions) {
-            splide.mount(window.splide.Extensions);
-        } else {
-            splide.mount();
+// ── 12. SPLIDE SLIDER ──
+const testimonialSlider = document.getElementById('testimonial-slider');
+if (testimonialSlider && typeof Splide !== 'undefined') {
+    const splide = new Splide('#testimonial-slider', {
+        type: 'loop',
+        drag: 'free',
+        focus: 'center',
+        perPage: 3,
+        gap: '24px',
+        arrows: false,
+        pagination: false,
+        autoScroll: {
+            speed: 1,
+            pauseOnHover: true,
+            pauseOnFocus: true,
+        },
+        breakpoints: {
+            1280: { perPage: 3, gap: '24px' },
+            1024: { perPage: 2, gap: '16px' },
+            768:  { perPage: 1.5, gap: '16px' },
+            480:  { perPage: 1, focus: 0, gap: '12px' },
         }
-    }
+    });
+
+    // Extension সঠিকভাবে access করো
+    const extensions = window.splide?.Extensions ?? (window.SplideAutoScroll ? { AutoScroll: window.SplideAutoScroll } : {});
+    splide.mount(extensions);
+}
 
     // ── 13. GSAP BUTTON ANIMATION ──
     document.querySelectorAll('.gsap-btn').forEach(btn => {

@@ -82,13 +82,23 @@ html.lenis body {
 
 
 
-@media (max-width:640px) {
+@media (max-width:1190px) {
     .section-padding {
-        padding-block: 40px;
+        padding-block: 80px;
     }
 
     .section-padding-top {
-        padding-top: 40px;
+        padding-top: 80px;
+    }
+
+}
+@media (max-width:640px) {
+    .section-padding {
+        padding-block: 60px;
+    }
+
+    .section-padding-top {
+        padding-top: 60px;
     }
 
 }
@@ -330,18 +340,18 @@ table {
 /* মারকিউ স্লাইডারের ইনফিনিট অ্যানিমেশন */
 
 /*  */
-.testimonial-card {
-    width: 100%;
-    flex-shrink: 0;
-}
-
-/* Splide slide height auto করতে */
+/* Splide mobile fix */
 .splide__slide {
     height: auto !important;
+    min-width: 280px;
 }
 
-.splide__track {
-    padding-bottom: 4px; /* box-shadow clip হলে */
+@media (max-width: 480px) {
+    .testimonial-card {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
 
 
