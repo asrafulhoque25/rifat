@@ -1,0 +1,463 @@
+/* font import  */
+
+@import "tailwindcss";
+
+@theme {
+    --color-black: #0A0A0A;
+    --color-black-2: #1F1F1F;
+    --color-black-3: #464646;
+    --color-primary: #FF6200;
+    --color-gray-100: #F3F4F6;
+    --color-gray-200: #E5E7EB;
+    --color-gray-300: #D1D5DB;
+    --color-gray-400: #9CA3AF;
+    --color-gray-500: #6B7280;
+    --color-gray-600: #4B5563;
+    --color-dark-gray: #717171;
+    --color-old-gray: #929292;
+    --color-grayborder: #D0D0CC;
+}
+
+/* font class  */
+.anton {
+    font-family: "Anton", sans-serif;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1328px !important;
+    width: 100%;
+    margin: auto;
+    padding-inline: 16px;
+}
+
+/* @media (max-width:640px) {
+    .container {
+        padding-inline: 16px;
+    }
+} */
+
+
+
+@layer base {
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.section-padding {
+    padding-block: 140px;
+}
+
+.section-padding-top {
+    padding-top: 140px;
+}
+
+
+
+
+@media (max-width:640px) {
+    .section-padding {
+        padding-block: 40px;
+    }
+
+    .section-padding-top {
+        padding-top: 40px;
+    }
+
+}
+
+
+
+
+
+
+
+/* =========================
+   CSS RESET / BASE
+========================= */
+
+/* Box sizing reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove default margin & padding */
+
+/* HTML & body */
+body {
+    height: 100%;
+    font-family: "Inter", sans-serif;
+    background-color: #FFF;
+}
+
+/* tag  */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Anton", sans-serif;
+
+}
+
+
+/* Remove link underline */
+a {
+    text-decoration: none;
+}
+
+/* Images responsive */
+img,
+picture,
+video,
+canvas {
+    max-width: 100%;
+    display: block;
+}
+
+/* Form elements inherit font */
+
+
+/* Button cursor */
+button {
+    cursor: pointer;
+}
+
+/* Table reset */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+
+.marquee-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* custom css  */
+/* Hide scrollbar for clean look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.nav-link-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    height: 1.2em;
+    /* Ensure only one line of text is visible */
+    line-height: 1.2em;
+    cursor: pointer;
+}
+
+.nav-text-main,
+.nav-text-hover {
+    display: block;
+}
+
+.nav-text-hover {
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+.btn-box-shadow {
+    box-shadow: 8px 8px 32px 0 rgba(255, 98, 0, 0.25);
+
+}
+
+
+
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.main-nav ul li {
+    display: block;
+}
+
+.main-nav ul li a {
+    display: block;
+    font-family: 'Anton', sans-serif;
+    color: #9ca3af; /* text-gray-400 */
+    font-size: 3rem; /* text-5xl */
+    font-weight: 400;
+    line-height: 100%;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s linear;
+}
+
+.main-nav ul li a:hover {
+    color: #FF6200;
+}
+
+/* md: breakpoint (768px+) */
+@media (min-width: 768px) {
+    .main-nav ul li a {
+        font-size: 4.5rem; /* text-7xl */
+    }
+}
+
+/* lg: breakpoint (1024px+) */
+@media (min-width: 1024px) {
+    .main-nav {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Side menu — Tailwind এর translate-x-full replace */
+#sideMenu {
+    transform: translateX(100%);
+}
+
+.main-nav ul li a {
+    display: block;
+    font-family: 'Anton', sans-serif;
+    color: #9ca3af;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 100%;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s linear;
+}
+
+.main-nav ul li a:hover {
+    color: #FF6200;
+}
+
+@media (min-width: 768px) {
+    .main-nav ul li a {
+        font-size: 4.5rem;
+    }
+}
+
+
+/* hero  */
+/* ignore content Flash  */
+.visibility-hidden-on-load {
+    visibility: hidden;
+}
+
+@keyframes float-icon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.icon-float {
+    animation: float-icon 3s ease-in-out infinite;
+}
+
+
+/* testimonial  */
+/* মারকিউ স্লাইডারের ইনফিনিট অ্যানিমেশন */
+
+/*  */
+.testimonial-card {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* Splide slide height auto করতে */
+.splide__slide {
+    height: auto !important;
+}
+
+.splide__track {
+    padding-bottom: 4px; /* box-shadow clip হলে */
+}
+
+
+
+
+/* The container that holds both texts */
+.text-roller {
+    display: flex;
+    flex-direction: column;
+    transition: margin-top 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Smooth, physical easing */
+    margin-top: 0;
+    /* Initial position */
+}
+
+/* On hover, push the first text up by exactly its height (16px) */
+.group:hover .text-roller {
+    margin-top: -16px;
+}
+
+/* Ensure texts are exactly 16px high to match the container */
+.text-roller span {
+    height: 16px;
+    line-height: 16px;
+    display: block;
+}
+
+
+/* footer     */
+
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.footer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-nav ul li a {
+    font-size: 1.25rem;   /* text-[20px] */
+    font-weight: 500;     /* font-medium */
+    line-height: 100%;
+    color: #111827;       /* text-black-3 */
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-nav ul li a:hover {
+    color: #FF6200;
+}
+
+.footer-nav__logo {
+    width: 3.5rem;    /* w-14 */
+    height: 3.5rem;   /* h-14 */
+    object-fit: cover;
+    background-color: #e5e7eb;
+    order: -1;        /* mobile: image প্রথমে */
+}
+
+/* md: breakpoint (768px+) */
+@media (min-width: 768px) {
+    .footer-nav {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .footer-nav ul {
+        gap: 1rem;
+    }
+
+    .footer-nav ul li a {
+        font-size: 1.125rem; /* md:text-[18px] */
+    }
+
+    .footer-nav__logo {
+        width: 4rem;    /* md:w-16 */
+        height: 4rem;   /* md:h-16 */
+        order: 0;       /* md: middle তে */
+        margin: 0 0.5rem;
+    }
+
+    .footer-nav__left {
+        order: 1;
+    }
+
+    .footer-nav__logo {
+        order: 2;
+    }
+
+    .footer-nav__right {
+        order: 3;
+    }
+}
+
+
+
+/* filter  */
+
+.filter-btn.active {
+    background: #FF6200;
+    color: white;
+    border-color: #FF6200;
+}
+
+@media (max-width:640px) {
+    .rating{
+        width: 120px;
+    }
+}
